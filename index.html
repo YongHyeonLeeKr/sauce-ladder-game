@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0e6b52">
-  <title>소스 뽑기 사다리</title>
+  <meta name="theme-color" content="#111114">
+  <title>오늘의 소스 픽</title>
   <style>
     :root {
       color-scheme: light;
-      --bg: #f6f7f2;
-      --ink: #17191c;
-      --muted: #73777c;
-      --line: #e2e5df;
-      --panel: #ffffff;
-      --green: #0e6b52;
-      --red: #d64c35;
-      --yellow: #f0b83d;
-      --blue: #1e7aa6;
-      --shadow: 0 18px 50px rgba(17, 22, 21, 0.12);
+      --ink: #121216;
+      --muted: #686a73;
+      --paper: #fffdf8;
+      --line: rgba(18, 18, 22, 0.12);
+      --lime: #d7ff38;
+      --hot: #ff5a44;
+      --cyan: #00a9e8;
+      --green: #00a676;
+      --yellow: #ffc43d;
+      --shadow: 0 20px 54px rgba(18, 18, 22, 0.16);
     }
 
     * {
@@ -30,9 +30,9 @@
       min-height: 100%;
       overflow-x: hidden;
       background:
-        linear-gradient(135deg, rgba(14, 107, 82, 0.10), transparent 34%),
-        linear-gradient(315deg, rgba(214, 76, 53, 0.10), transparent 30%),
-        var(--bg);
+        linear-gradient(135deg, rgba(215, 255, 56, 0.36) 0 18%, transparent 18% 100%),
+        linear-gradient(315deg, rgba(0, 169, 232, 0.20) 0 24%, transparent 24% 100%),
+        linear-gradient(180deg, #fffdf8 0%, #f2f4ef 100%);
       color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
     }
@@ -47,13 +47,15 @@
     .app {
       width: 100%;
       max-width: 430px;
+      min-height: 100vh;
       margin: 0 auto;
-      padding: max(18px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+      padding: max(18px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom));
+      position: relative;
     }
 
     .topbar {
       display: flex;
-      align-items: flex-end;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 14px;
       margin-bottom: 14px;
@@ -61,163 +63,257 @@
 
     .brand {
       margin: 0 0 4px;
-      color: var(--green);
+      color: #08765b;
       font-size: 0.78rem;
-      font-weight: 900;
-      letter-spacing: 0.08em;
+      font-weight: 950;
+      letter-spacing: 0.1em;
     }
 
     h1 {
       margin: 0;
-      font-size: 2rem;
-      line-height: 1.08;
+      max-width: 280px;
+      font-size: 2.25rem;
+      line-height: 1.02;
       font-weight: 950;
+      word-break: keep-all;
     }
 
-    .icon-button {
+    .live-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      min-width: 86px;
-      height: 44px;
-      border: 1px solid rgba(14, 107, 82, 0.18);
+      min-width: 76px;
+      height: 38px;
+      border: 2px solid #111114;
       border-radius: 999px;
-      background: #ffffff;
-      color: var(--green);
-      font-weight: 850;
-      box-shadow: 0 10px 26px rgba(14, 107, 82, 0.10);
+      background: var(--lime);
+      color: #111114;
+      font-size: 0.82rem;
+      font-weight: 950;
+      box-shadow: 4px 4px 0 #111114;
     }
 
-    .shuffle-mark {
+    .draw-machine {
       position: relative;
-      width: 18px;
-      height: 18px;
-      border: 2px solid currentColor;
-      border-left-color: transparent;
-      border-radius: 50%;
-    }
-
-    .shuffle-mark::after {
-      content: "";
-      position: absolute;
-      right: -3px;
-      top: 0;
-      width: 6px;
-      height: 6px;
-      border-top: 2px solid currentColor;
-      border-right: 2px solid currentColor;
-      transform: rotate(18deg);
-    }
-
-    .game-board,
-    .result-panel {
-      border: 1px solid rgba(25, 32, 30, 0.08);
+      padding: 14px;
+      border: 2px solid #111114;
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.92);
+      background:
+        linear-gradient(90deg, rgba(255, 90, 68, 0.08), rgba(0, 169, 232, 0.08)),
+        var(--paper);
       box-shadow: var(--shadow);
-    }
-
-    .game-board {
-      padding: 12px;
       overflow: hidden;
     }
 
-    .board-head {
+    .machine-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      min-height: 30px;
-      margin-bottom: 8px;
-      color: var(--muted);
-      font-size: 0.86rem;
-      font-weight: 800;
+      gap: 10px;
+      min-height: 32px;
+      margin-bottom: 12px;
+      font-weight: 950;
     }
 
-    .status-pill {
+    .machine-title {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .status {
       display: inline-flex;
       align-items: center;
-      min-width: 74px;
-      height: 28px;
       justify-content: center;
+      min-width: 88px;
+      height: 30px;
       border-radius: 999px;
-      background: #18201e;
+      background: #111114;
       color: #fff;
       font-size: 0.78rem;
-      font-weight: 900;
+      font-weight: 950;
     }
 
-    .status-pill.running {
-      background: var(--red);
+    .status.rolling {
+      background: var(--hot);
     }
 
-    .status-pill.done {
+    .status.done {
       background: var(--green);
     }
 
-    .ladder-wrap {
+    .stage {
       position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 360px;
       border-radius: 8px;
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.62)),
-        repeating-linear-gradient(90deg, transparent 0 23px, rgba(14, 107, 82, 0.035) 23px 24px);
       border: 1px solid var(--line);
+      background:
+        linear-gradient(45deg, rgba(18, 18, 22, 0.05) 25%, transparent 25% 50%, rgba(18, 18, 22, 0.05) 50% 75%, transparent 75%),
+        #ffffff;
+      background-size: 22px 22px;
       overflow: hidden;
     }
 
-    #ladder {
-      display: block;
-      width: 100%;
-      height: 430px;
+    .track {
+      position: absolute;
+      inset: 16px;
+      border: 2px dashed rgba(18, 18, 22, 0.18);
+      border-radius: 8px;
+      pointer-events: none;
     }
 
-    .lane-buttons {
+    .track::before,
+    .track::after {
+      content: "";
+      position: absolute;
+      width: 42px;
+      height: 42px;
+      border: 2px solid #111114;
+      background: var(--lime);
+      transform: rotate(8deg);
+    }
+
+    .track::before {
+      left: -10px;
+      top: 26px;
+    }
+
+    .track::after {
+      right: -10px;
+      bottom: 28px;
+      background: var(--cyan);
+      transform: rotate(-11deg);
+    }
+
+    .sauce-spotlight {
+      position: relative;
+      width: min(76%, 278px);
+      aspect-ratio: 1;
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 8px;
+      place-items: center;
+      border-radius: 50%;
+      background:
+        conic-gradient(from 0deg, var(--lime), var(--cyan), var(--hot), var(--yellow), var(--lime));
+      box-shadow: 0 18px 40px rgba(18, 18, 22, 0.20);
+      transition: transform 200ms ease;
+    }
+
+    .draw-machine.is-rolling .sauce-spotlight {
+      animation: wobble 420ms ease-in-out infinite alternate;
+    }
+
+    .sauce-frame {
+      width: 78%;
+      aspect-ratio: 1;
+      border: 3px solid #111114;
+      border-radius: 50%;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      box-shadow: inset 0 0 0 8px rgba(255, 255, 255, 0.7);
+    }
+
+    .sauce-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.02);
+    }
+
+    .pick-number {
+      position: absolute;
+      left: 18px;
+      top: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 54px;
+      height: 34px;
+      border: 2px solid #111114;
+      border-radius: 999px;
+      background: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 950;
+      box-shadow: 3px 3px 0 #111114;
+    }
+
+    .spotlight-copy {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 16px;
+      display: grid;
+      gap: 4px;
+      padding: 12px 13px;
+      border: 2px solid #111114;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 5px 5px 0 #111114;
+    }
+
+    .spotlight-kicker {
+      color: var(--hot);
+      font-size: 0.78rem;
+      font-weight: 950;
+    }
+
+    .spotlight-name {
+      margin: 0;
+      min-height: 31px;
+      font-size: 1.5rem;
+      line-height: 1.06;
+      font-weight: 950;
+      word-break: keep-all;
+    }
+
+    .spotlight-meta {
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 800;
+      word-break: keep-all;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 66px;
+      gap: 10px;
       margin-top: 12px;
     }
 
-    .lane-button {
-      height: 46px;
+    .draw-button,
+    .reset-button {
+      height: 58px;
+      border: 2px solid #111114;
       border-radius: 8px;
-      background: #edf1eb;
-      color: #242928;
-      font-size: 1rem;
+      color: #111114;
       font-weight: 950;
-      transition: transform 150ms ease, background 150ms ease, color 150ms ease;
+      box-shadow: 5px 5px 0 #111114;
+      transition: transform 120ms ease, box-shadow 120ms ease;
     }
 
-    .lane-button:active {
-      transform: translateY(1px) scale(0.98);
+    .draw-button {
+      background: var(--lime);
+      font-size: 1.12rem;
     }
 
-    .lane-button.selected {
-      background: var(--yellow);
-      color: #14120e;
+    .reset-button {
+      background: #ffffff;
+      font-size: 0.95rem;
     }
 
-    .lane-button[disabled] {
-      opacity: 0.5;
+    .draw-button:active,
+    .reset-button:active {
+      transform: translate(3px, 3px);
+      box-shadow: 2px 2px 0 #111114;
     }
 
-    .primary-button {
-      width: 100%;
-      height: 54px;
-      margin-top: 10px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, var(--green), #15936e);
-      color: #fff;
-      font-size: 1.08rem;
-      font-weight: 950;
-      box-shadow: 0 14px 30px rgba(14, 107, 82, 0.28);
-    }
-
-    .primary-button:disabled {
-      background: #d7ddd5;
-      color: #7d8580;
+    .draw-button:disabled {
+      background: #d9ddd5;
+      color: #7f847d;
       box-shadow: none;
+      transform: none;
     }
 
     .result-panel {
@@ -227,7 +323,12 @@
       align-items: center;
       margin-top: 14px;
       padding: 14px;
-      animation: pop 340ms cubic-bezier(.2, .9, .2, 1.1);
+      border: 2px solid #111114;
+      border-radius: 8px;
+      background: #111114;
+      color: #fff;
+      box-shadow: var(--shadow);
+      animation: pop 360ms cubic-bezier(.2, .9, .2, 1.1);
     }
 
     .result-panel[hidden] {
@@ -237,37 +338,58 @@
     .result-image {
       width: 96px;
       height: 96px;
+      border: 2px solid #ffffff;
       border-radius: 8px;
       object-fit: cover;
-      border: 1px solid var(--line);
       background: #fff;
     }
 
     .result-kicker {
-      margin: 0 0 3px;
-      color: var(--red);
+      margin: 0 0 4px;
+      color: var(--lime);
       font-size: 0.82rem;
       font-weight: 950;
     }
 
     .result-name {
       margin: 0;
-      font-size: 1.45rem;
-      line-height: 1.14;
+      font-size: 1.5rem;
+      line-height: 1.1;
       font-weight: 950;
       word-break: keep-all;
     }
 
     .result-meta {
       margin: 6px 0 0;
-      color: var(--muted);
-      font-size: 0.95rem;
-      font-weight: 750;
+      color: rgba(255, 255, 255, 0.76);
+      font-size: 0.92rem;
+      font-weight: 800;
       word-break: keep-all;
     }
 
+    .ticker {
+      display: flex;
+      gap: 8px;
+      margin: 14px 0 0;
+      overflow: hidden;
+    }
+
+    .ticker span {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      height: 30px;
+      padding: 0 12px;
+      border: 1px solid rgba(18, 18, 22, 0.14);
+      border-radius: 999px;
+      background: #ffffff;
+      color: #34363d;
+      font-size: 0.78rem;
+      font-weight: 900;
+    }
+
     .sauce-section {
-      margin-top: 18px;
+      margin-top: 20px;
     }
 
     .section-title {
@@ -275,7 +397,7 @@
       align-items: center;
       justify-content: space-between;
       margin: 0 0 10px;
-      color: #303432;
+      color: #202127;
       font-size: 1rem;
       font-weight: 950;
     }
@@ -283,12 +405,13 @@
     .count-badge {
       display: inline-flex;
       align-items: center;
-      min-width: 62px;
-      height: 28px;
       justify-content: center;
+      min-width: 58px;
+      height: 28px;
+      border: 1px solid rgba(18, 18, 22, 0.14);
       border-radius: 999px;
-      background: rgba(30, 122, 166, 0.12);
-      color: var(--blue);
+      background: #ffffff;
+      color: #08765b;
       font-size: 0.8rem;
       font-weight: 950;
     }
@@ -300,20 +423,21 @@
     }
 
     .sauce-card {
-      min-height: 154px;
-      border: 1px solid rgba(25, 32, 30, 0.08);
+      min-height: 164px;
+      border: 2px solid #111114;
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.88);
+      background: #ffffff;
       overflow: hidden;
+      box-shadow: 4px 4px 0 rgba(18, 18, 22, 0.16);
     }
 
     .sauce-card img {
       display: block;
       width: 100%;
-      aspect-ratio: 1.45 / 1;
+      aspect-ratio: 1.42 / 1;
       object-fit: cover;
-      background: #fff;
       border-bottom: 1px solid var(--line);
+      background: #fff;
     }
 
     .sauce-copy {
@@ -322,9 +446,9 @@
 
     .sauce-name {
       margin: 0;
-      color: #181b1c;
-      font-size: 0.96rem;
-      line-height: 1.2;
+      color: #18191f;
+      font-size: 0.95rem;
+      line-height: 1.18;
       font-weight: 950;
       word-break: keep-all;
     }
@@ -333,15 +457,44 @@
       margin: 4px 0 0;
       color: var(--muted);
       font-size: 0.78rem;
-      line-height: 1.25;
-      font-weight: 750;
+      line-height: 1.24;
+      font-weight: 800;
       word-break: keep-all;
+    }
+
+    .confetti {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 20;
+    }
+
+    .confetti i {
+      position: absolute;
+      left: var(--x);
+      top: -18px;
+      width: 10px;
+      height: 18px;
+      border: 1px solid #111114;
+      background: var(--c);
+      transform: rotate(var(--r));
+      animation: fall var(--d) linear forwards;
+    }
+
+    @keyframes wobble {
+      from {
+        transform: rotate(-2deg) scale(0.98);
+      }
+      to {
+        transform: rotate(2deg) scale(1.02);
+      }
     }
 
     @keyframes pop {
       from {
         opacity: 0;
-        transform: translateY(8px) scale(0.98);
+        transform: translateY(8px) scale(0.97);
       }
       to {
         opacity: 1;
@@ -349,9 +502,12 @@
       }
     }
 
-    @media (min-width: 430px) {
-      #ladder {
-        height: 470px;
+    @keyframes fall {
+      0% {
+        transform: translate3d(0, -18px, 0) rotate(var(--r));
+      }
+      100% {
+        transform: translate3d(var(--drift), 110vh, 0) rotate(720deg);
       }
     }
 
@@ -370,30 +526,48 @@
     <header class="topbar">
       <div>
         <p class="brand">SEULTACO EVENT</p>
-        <h1>소스 뽑기 사다리</h1>
+        <h1>오늘의 소스 픽</h1>
       </div>
-      <button class="icon-button" id="shuffleBtn" type="button" aria-label="사다리 다시 섞기">
-        <span class="shuffle-mark" aria-hidden="true"></span>
-        섞기
-      </button>
+      <span class="live-badge">LIVE</span>
     </header>
 
-    <section class="game-board" aria-label="소스 사다리 게임">
-      <div class="board-head">
-        <span id="boardLabel">라인을 고르세요</span>
-        <span class="status-pill" id="statusPill">READY</span>
+    <section class="draw-machine" id="drawMachine" aria-label="소스 랜덤 드로우">
+      <div class="machine-head">
+        <p class="machine-title">소스 드로우 머신</p>
+        <span class="status" id="status">READY</span>
       </div>
-      <div class="ladder-wrap">
-        <canvas id="ladder"></canvas>
+
+      <div class="stage">
+        <div class="track" aria-hidden="true"></div>
+        <div class="pick-number" id="pickNumber">#01</div>
+        <div class="sauce-spotlight">
+          <div class="sauce-frame">
+            <img id="spotlightImage" src="assets/cheddar.png" alt="체다치즈소스">
+          </div>
+        </div>
+        <div class="spotlight-copy">
+          <span class="spotlight-kicker" id="spotlightKicker">대기 중</span>
+          <h2 class="spotlight-name" id="spotlightName">체다치즈소스</h2>
+          <span class="spotlight-meta" id="spotlightMeta">1,000원 · Cheddar cheese sauce</span>
+        </div>
       </div>
-      <div class="lane-buttons" id="laneButtons" aria-label="사다리 라인 선택"></div>
-      <button class="primary-button" id="startBtn" type="button" disabled>라인 선택</button>
+
+      <div class="action-row">
+        <button class="draw-button" id="drawButton" type="button">소스 뽑기</button>
+        <button class="reset-button" id="resetButton" type="button" aria-label="다시 섞기">섞기</button>
+      </div>
+      <div class="ticker" aria-hidden="true">
+        <span>찍먹모드 ON</span>
+        <span>오늘의 소스력 충전</span>
+        <span>매콤파 환영</span>
+        <span>랜덤이 제일 공정</span>
+      </div>
     </section>
 
     <section class="result-panel" id="resultPanel" aria-live="polite" hidden>
       <img class="result-image" id="resultImage" src="" alt="">
       <div>
-        <p class="result-kicker">당첨 소스</p>
+        <p class="result-kicker">소스 잠금해제</p>
         <h2 class="result-name" id="resultName"></h2>
         <p class="result-meta" id="resultMeta"></p>
       </div>
@@ -401,12 +575,13 @@
 
     <section class="sauce-section" aria-label="소스 후보">
       <h2 class="section-title">
-        소스 후보
+        드로우 후보
         <span class="count-badge">10종</span>
       </h2>
       <div class="sauce-grid" id="sauceGrid"></div>
     </section>
   </main>
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
 
   <script>
     const SAUCES = [
@@ -416,7 +591,7 @@
         caption: "Cheddar cheese sauce",
         price: "1,000원",
         image: "assets/cheddar.png",
-        color: "#efb53e"
+        tag: "꾸덕치즈"
       },
       {
         id: "jalapenos",
@@ -424,7 +599,7 @@
         caption: "Jalapenos",
         price: "1,000원",
         image: "assets/jalapenos.png",
-        color: "#4e9144"
+        tag: "아삭매콤"
       },
       {
         id: "red-salsa",
@@ -432,7 +607,7 @@
         caption: "직접 만든 멕시코 수제 소스",
         price: "2,000원",
         image: "assets/red-salsa.png",
-        color: "#c64b2d"
+        tag: "정통살사"
       },
       {
         id: "green-salsa",
@@ -440,7 +615,7 @@
         caption: "직접 만든 멕시코 수제 소스",
         price: "2,000원",
         image: "assets/green-salsa.png",
-        color: "#8a8c32"
+        tag: "초록킥"
       },
       {
         id: "pico",
@@ -448,7 +623,7 @@
         caption: "멕시코식 야채 소스",
         price: "2,000원",
         image: "assets/pico.png",
-        color: "#dd6957"
+        tag: "상큼폭발"
       },
       {
         id: "seoul-salsa",
@@ -456,7 +631,7 @@
         caption: "Seul salsa",
         price: "1,000원",
         image: "assets/seoul-salsa.png",
-        color: "#913a26"
+        tag: "시그니처"
       },
       {
         id: "sour-cream",
@@ -464,7 +639,7 @@
         caption: "Sour Cream",
         price: "1,000원",
         image: "assets/sour-cream.png",
-        color: "#e8d67b"
+        tag: "쿨다운"
       },
       {
         id: "spicy-ranch",
@@ -472,7 +647,7 @@
         caption: "매콤한 나초소스",
         price: "1,000원",
         image: "assets/spicy-ranch.png",
-        color: "#e5863a"
+        tag: "맵단랜치"
       },
       {
         id: "mild-ranch",
@@ -480,7 +655,7 @@
         caption: "부드러운 수제 랜치소스",
         price: "1,000원",
         image: "assets/mild-ranch.png",
-        color: "#d9c978"
+        tag: "부드러움"
       },
       {
         id: "chipotle-mayo",
@@ -488,31 +663,29 @@
         caption: "Chipotle Mayo",
         price: "1,000원",
         image: "assets/chipotle-mayo.png",
-        color: "#ec8d41"
+        tag: "스모키"
       }
     ];
 
-    const canvas = document.getElementById("ladder");
-    const ctx = canvas.getContext("2d");
-    const laneButtons = document.getElementById("laneButtons");
-    const startBtn = document.getElementById("startBtn");
-    const shuffleBtn = document.getElementById("shuffleBtn");
-    const boardLabel = document.getElementById("boardLabel");
-    const statusPill = document.getElementById("statusPill");
-    const sauceGrid = document.getElementById("sauceGrid");
+    const drawMachine = document.getElementById("drawMachine");
+    const status = document.getElementById("status");
+    const pickNumber = document.getElementById("pickNumber");
+    const spotlightImage = document.getElementById("spotlightImage");
+    const spotlightKicker = document.getElementById("spotlightKicker");
+    const spotlightName = document.getElementById("spotlightName");
+    const spotlightMeta = document.getElementById("spotlightMeta");
+    const drawButton = document.getElementById("drawButton");
+    const resetButton = document.getElementById("resetButton");
     const resultPanel = document.getElementById("resultPanel");
     const resultImage = document.getElementById("resultImage");
     const resultName = document.getElementById("resultName");
     const resultMeta = document.getElementById("resultMeta");
+    const sauceGrid = document.getElementById("sauceGrid");
+    const confetti = document.getElementById("confetti");
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    const lanes = SAUCES.length;
-    const rows = 13;
-    let rungs = [];
-    let bottomSauces = [];
-    let selectedLane = null;
-    let isRunning = false;
-    let revealedRoute = null;
-    let layout = null;
+    let currentIndex = 0;
+    let rolling = false;
 
     function cryptoRandom(max) {
       const bucket = new Uint32Array(1);
@@ -525,310 +698,94 @@
       return value % max;
     }
 
-    function shuffled(list) {
-      const copy = [...list];
-      for (let i = copy.length - 1; i > 0; i -= 1) {
-        const j = cryptoRandom(i + 1);
-        [copy[i], copy[j]] = [copy[j], copy[i]];
+    function setStatus(mode) {
+      status.textContent = mode;
+      status.classList.toggle("rolling", mode === "ROLLING");
+      status.classList.toggle("done", mode === "PICKED");
+    }
+
+    function setSpotlight(index, kicker = "셔플 대기") {
+      currentIndex = index;
+      const sauce = SAUCES[index];
+      pickNumber.textContent = `#${String(index + 1).padStart(2, "0")}`;
+      spotlightImage.src = sauce.image;
+      spotlightImage.alt = sauce.name;
+      spotlightKicker.textContent = kicker;
+      spotlightName.textContent = sauce.name;
+      spotlightMeta.textContent = `${sauce.price} · ${sauce.caption}`;
+    }
+
+    function burstConfetti() {
+      confetti.innerHTML = "";
+      if (prefersReducedMotion.matches) return;
+      const colors = ["#d7ff38", "#ff5a44", "#00a9e8", "#ffc43d", "#00a676", "#ffffff"];
+      for (let i = 0; i < 48; i += 1) {
+        const piece = document.createElement("i");
+        piece.style.setProperty("--x", `${cryptoRandom(100)}vw`);
+        piece.style.setProperty("--c", colors[cryptoRandom(colors.length)]);
+        piece.style.setProperty("--r", `${cryptoRandom(180)}deg`);
+        piece.style.setProperty("--d", `${900 + cryptoRandom(760)}ms`);
+        piece.style.setProperty("--drift", `${-80 + cryptoRandom(160)}px`);
+        confetti.appendChild(piece);
       }
-      return copy;
+      setTimeout(() => {
+        confetti.innerHTML = "";
+      }, 1900);
     }
 
-    function makeLadder() {
-      rungs = [];
-      for (let row = 0; row < rows; row += 1) {
-        const used = Array(lanes).fill(false);
-        for (let lane = 0; lane < lanes - 1; lane += 1) {
-          const shouldPlace = cryptoRandom(100) < 42;
-          if (shouldPlace && !used[lane] && !used[lane + 1]) {
-            rungs.push({ row, lane });
-            used[lane] = true;
-            used[lane + 1] = true;
-            lane += 1;
-          }
-        }
-      }
-      bottomSauces = shuffled(SAUCES);
-      selectedLane = null;
-      revealedRoute = null;
-      isRunning = false;
-      resultPanel.hidden = true;
-      startBtn.disabled = true;
-      startBtn.textContent = "라인 선택";
-      boardLabel.textContent = "라인을 고르세요";
-      setStatus("READY");
-      renderLaneButtons();
-      drawLadder();
-    }
-
-    function setStatus(value) {
-      statusPill.textContent = value;
-      statusPill.classList.toggle("running", value === "RUN");
-      statusPill.classList.toggle("done", value === "DONE");
-    }
-
-    function renderLaneButtons() {
-      laneButtons.innerHTML = "";
-      for (let i = 0; i < lanes; i += 1) {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "lane-button";
-        button.textContent = String(i + 1);
-        button.setAttribute("aria-label", `${i + 1}번 라인`);
-        button.disabled = isRunning;
-        button.addEventListener("click", () => chooseLane(i));
-        laneButtons.appendChild(button);
-      }
-      updateLaneButtons();
-    }
-
-    function updateLaneButtons() {
-      [...laneButtons.children].forEach((button, index) => {
-        button.classList.toggle("selected", index === selectedLane);
-        button.disabled = isRunning;
-      });
-    }
-
-    function chooseLane(index) {
-      if (isRunning) return;
-      selectedLane = index;
-      revealedRoute = null;
-      resultPanel.hidden = true;
-      startBtn.disabled = false;
-      startBtn.textContent = `${index + 1}번 시작`;
-      boardLabel.textContent = `${index + 1}번 라인`;
-      setStatus("READY");
-      updateLaneButtons();
-      drawLadder();
-    }
-
-    function computeLayout() {
-      const width = canvas.clientWidth;
-      const height = canvas.clientHeight;
-      const paddingX = 24;
-      const topY = 58;
-      const bottomY = height - 58;
-      const rungGap = (bottomY - topY) / (rows + 1);
-      const laneGap = (width - paddingX * 2) / (lanes - 1);
-      const xPositions = Array.from({ length: lanes }, (_, index) => paddingX + laneGap * index);
-      layout = { width, height, paddingX, topY, bottomY, rungGap, xPositions };
-    }
-
-    function resizeCanvas() {
-      const ratio = window.devicePixelRatio || 1;
-      const width = canvas.clientWidth;
-      const height = canvas.clientHeight;
-      canvas.width = Math.floor(width * ratio);
-      canvas.height = Math.floor(height * ratio);
-      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      computeLayout();
-      drawLadder();
-    }
-
-    function rungAt(row, lane) {
-      return rungs.find((rung) => rung.row === row && (rung.lane === lane || rung.lane + 1 === lane));
-    }
-
-    function buildRoute(startLane) {
-      const points = [];
-      let lane = startLane;
-      points.push({ x: layout.xPositions[lane], y: layout.topY });
-      for (let row = 0; row < rows; row += 1) {
-        const y = layout.topY + layout.rungGap * (row + 1);
-        points.push({ x: layout.xPositions[lane], y });
-        const rung = rungAt(row, lane);
-        if (rung) {
-          lane = rung.lane === lane ? lane + 1 : lane - 1;
-          points.push({ x: layout.xPositions[lane], y });
-        }
-      }
-      points.push({ x: layout.xPositions[lane], y: layout.bottomY });
-      return { points, endLane: lane };
-    }
-
-    function pathLength(points) {
-      let length = 0;
-      for (let i = 1; i < points.length; i += 1) {
-        length += Math.hypot(points[i].x - points[i - 1].x, points[i].y - points[i - 1].y);
-      }
-      return length;
-    }
-
-    function pointOnPath(points, progress) {
-      const target = pathLength(points) * progress;
-      let walked = 0;
-      for (let i = 1; i < points.length; i += 1) {
-        const prev = points[i - 1];
-        const next = points[i];
-        const segment = Math.hypot(next.x - prev.x, next.y - prev.y);
-        if (walked + segment >= target) {
-          const t = segment === 0 ? 0 : (target - walked) / segment;
-          return {
-            x: prev.x + (next.x - prev.x) * t,
-            y: prev.y + (next.y - prev.y) * t
-          };
-        }
-        walked += segment;
-      }
-      return points[points.length - 1];
-    }
-
-    function drawPartialPath(points, progress) {
-      const target = pathLength(points) * progress;
-      let walked = 0;
-      ctx.save();
-      ctx.strokeStyle = "#d64c35";
-      ctx.lineWidth = 6;
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
-      ctx.beginPath();
-      ctx.moveTo(points[0].x, points[0].y);
-      for (let i = 1; i < points.length; i += 1) {
-        const prev = points[i - 1];
-        const next = points[i];
-        const segment = Math.hypot(next.x - prev.x, next.y - prev.y);
-        if (walked + segment >= target) {
-          const t = segment === 0 ? 0 : (target - walked) / segment;
-          ctx.lineTo(prev.x + (next.x - prev.x) * t, prev.y + (next.y - prev.y) * t);
-          break;
-        }
-        ctx.lineTo(next.x, next.y);
-        walked += segment;
-      }
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    function drawLadder(routePoints = null, progress = 1) {
-      if (!layout) return;
-      ctx.clearRect(0, 0, layout.width, layout.height);
-
-      ctx.save();
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
-
-      for (let lane = 0; lane < lanes; lane += 1) {
-        const x = layout.xPositions[lane];
-        ctx.strokeStyle = lane === selectedLane ? "rgba(14, 107, 82, 0.92)" : "rgba(37, 43, 41, 0.30)";
-        ctx.lineWidth = lane === selectedLane ? 4 : 3;
-        ctx.beginPath();
-        ctx.moveTo(x, layout.topY);
-        ctx.lineTo(x, layout.bottomY);
-        ctx.stroke();
-      }
-
-      rungs.forEach((rung) => {
-        const y = layout.topY + layout.rungGap * (rung.row + 1);
-        const x1 = layout.xPositions[rung.lane];
-        const x2 = layout.xPositions[rung.lane + 1];
-        ctx.strokeStyle = "rgba(29, 122, 166, 0.72)";
-        ctx.lineWidth = 4;
-        ctx.beginPath();
-        ctx.moveTo(x1, y);
-        ctx.lineTo(x2, y);
-        ctx.stroke();
-      });
-
-      const activeRoute = routePoints || (revealedRoute && revealedRoute.points);
-      if (activeRoute) {
-        drawPartialPath(activeRoute, progress);
-      }
-
-      for (let lane = 0; lane < lanes; lane += 1) {
-        const x = layout.xPositions[lane];
-        const isSelected = lane === selectedLane;
-        ctx.fillStyle = isSelected ? "#f0b83d" : "#ffffff";
-        ctx.strokeStyle = isSelected ? "#151817" : "rgba(25, 32, 30, 0.20)";
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.arc(x, 27, 16, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-        ctx.fillStyle = "#17191c";
-        ctx.font = "900 13px -apple-system, BlinkMacSystemFont, sans-serif";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(String(lane + 1), x, 27);
-
-        ctx.fillStyle = "#ffffff";
-        ctx.strokeStyle = "rgba(14, 107, 82, 0.22)";
-        ctx.beginPath();
-        ctx.roundRect(x - 13, layout.bottomY + 18, 26, 26, 7);
-        ctx.fill();
-        ctx.stroke();
-        ctx.fillStyle = revealedRoute && revealedRoute.endLane === lane ? "#0e6b52" : "#7b827f";
-        ctx.font = "900 14px -apple-system, BlinkMacSystemFont, sans-serif";
-        ctx.fillText(revealedRoute && revealedRoute.endLane === lane ? "✓" : "?", x, layout.bottomY + 31);
-      }
-
-      if (routePoints) {
-        const dot = pointOnPath(routePoints, progress);
-        ctx.shadowColor = "rgba(214, 76, 53, 0.35)";
-        ctx.shadowBlur = 16;
-        ctx.fillStyle = "#d64c35";
-        ctx.beginPath();
-        ctx.arc(dot.x, dot.y, 10, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.shadowBlur = 0;
-        ctx.fillStyle = "#ffffff";
-        ctx.beginPath();
-        ctx.arc(dot.x, dot.y, 4, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      ctx.restore();
-    }
-
-    function startRun() {
-      if (selectedLane === null || isRunning) return;
-      isRunning = true;
-      startBtn.disabled = true;
-      shuffleBtn.disabled = true;
-      resultPanel.hidden = true;
-      boardLabel.textContent = `${selectedLane + 1}번 진행 중`;
-      setStatus("RUN");
-      updateLaneButtons();
-
-      const route = buildRoute(selectedLane);
-      const duration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 250 : 2400;
-      const startedAt = performance.now();
-
-      function tick(now) {
-        const raw = Math.min((now - startedAt) / duration, 1);
-        const eased = 1 - Math.pow(1 - raw, 3);
-        drawLadder(route.points, eased);
-        if (raw < 1) {
-          requestAnimationFrame(tick);
-          return;
-        }
-        revealResult(route);
-      }
-
-      requestAnimationFrame(tick);
-    }
-
-    function revealResult(route) {
-      const sauce = bottomSauces[route.endLane];
-      isRunning = false;
-      revealedRoute = route;
-      boardLabel.textContent = `${selectedLane + 1}번 결과`;
-      setStatus("DONE");
-      shuffleBtn.disabled = false;
-      startBtn.disabled = false;
-      startBtn.textContent = "다시 시작";
+    function revealResult(index) {
+      const sauce = SAUCES[index];
+      drawMachine.classList.remove("is-rolling");
+      rolling = false;
+      drawButton.disabled = false;
+      drawButton.textContent = "다시 뽑기";
+      setStatus("PICKED");
+      setSpotlight(index, sauce.tag);
       resultImage.src = sauce.image;
       resultImage.alt = sauce.name;
       resultName.textContent = sauce.name;
-      resultMeta.textContent = `${sauce.caption} · ${sauce.price}`;
+      resultMeta.textContent = `${sauce.price} · ${sauce.caption}`;
       resultPanel.hidden = false;
-      updateLaneButtons();
-      drawLadder();
+      burstConfetti();
       setTimeout(() => {
         resultPanel.scrollIntoView({
-          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+          behavior: prefersReducedMotion.matches ? "auto" : "smooth",
           block: "center"
         });
-      }, 80);
+      }, 120);
+    }
+
+    function runDraw() {
+      if (rolling) return;
+      rolling = true;
+      resultPanel.hidden = true;
+      drawButton.disabled = true;
+      drawButton.textContent = "셔플 중";
+      drawMachine.classList.add("is-rolling");
+      setStatus("ROLLING");
+
+      const winnerIndex = cryptoRandom(SAUCES.length);
+      const totalTicks = prefersReducedMotion.matches ? 8 : 28 + cryptoRandom(12);
+      let tick = 0;
+
+      const interval = setInterval(() => {
+        tick += 1;
+        const index = tick >= totalTicks ? winnerIndex : cryptoRandom(SAUCES.length);
+        setSpotlight(index, tick >= totalTicks ? SAUCES[index].tag : "소스 스캔 중");
+
+        if (tick >= totalTicks) {
+          clearInterval(interval);
+          setTimeout(() => revealResult(winnerIndex), prefersReducedMotion.matches ? 50 : 260);
+        }
+      }, prefersReducedMotion.matches ? 45 : 74);
+    }
+
+    function reshuffleIdle() {
+      if (rolling) return;
+      resultPanel.hidden = true;
+      setStatus("READY");
+      drawButton.textContent = "소스 뽑기";
+      setSpotlight(cryptoRandom(SAUCES.length), "셔플 완료");
     }
 
     function renderSauceGrid() {
@@ -840,39 +797,18 @@
           <img src="${sauce.image}" alt="${sauce.name}">
           <div class="sauce-copy">
             <h3 class="sauce-name">${sauce.name}</h3>
-            <p class="sauce-caption">${sauce.price} · ${sauce.caption}</p>
+            <p class="sauce-caption">${sauce.price} · ${sauce.tag}</p>
           </div>
         `;
         sauceGrid.appendChild(card);
       });
     }
 
-    if (!CanvasRenderingContext2D.prototype.roundRect) {
-      CanvasRenderingContext2D.prototype.roundRect = function roundRect(x, y, width, height, radius) {
-        const r = Math.min(radius, width / 2, height / 2);
-        this.beginPath();
-        this.moveTo(x + r, y);
-        this.arcTo(x + width, y, x + width, y + height, r);
-        this.arcTo(x + width, y + height, x, y + height, r);
-        this.arcTo(x, y + height, x, y, r);
-        this.arcTo(x, y, x + width, y, r);
-        this.closePath();
-      };
-    }
-
-    startBtn.addEventListener("click", () => {
-      if (revealedRoute) {
-        makeLadder();
-        return;
-      }
-      startRun();
-    });
-    shuffleBtn.addEventListener("click", makeLadder);
-    window.addEventListener("resize", resizeCanvas);
+    drawButton.addEventListener("click", runDraw);
+    resetButton.addEventListener("click", reshuffleIdle);
 
     renderSauceGrid();
-    makeLadder();
-    resizeCanvas();
+    setSpotlight(cryptoRandom(SAUCES.length), "셔플 대기");
   </script>
 </body>
 </html>
